@@ -11,8 +11,8 @@
 name: Build and deploy to Azure Web App
 
 env:
-  AZURE_WEBAPP_NAME: StudentAPIApp1   # must match your Azure Web App name
-  PYTHON_VERSION: '3.13'              # should match the Python version set on the Web App
+  AZURE_WEBAPP_NAME: studentapi-nia   # Azure Web App name
+  PYTHON_VERSION: '3.13'              # The Python version set on the Web App
 
 on:
   push:
