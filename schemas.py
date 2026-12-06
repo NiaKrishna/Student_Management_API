@@ -1,8 +1,10 @@
-from pydantic import BaseModel
-from typing import Optional
 from datetime import date
+from typing import Optional
 
-# Schema for creating a student
+from pydantic import BaseModel, ConfigDict
+
+
+# ---------- Students ----------
 class StudentCreate(BaseModel):
     first_name: str
     middle_name: Optional[str] = None
@@ -10,15 +12,13 @@ class StudentCreate(BaseModel):
     age: int
     city: str
 
-# Schema for returning a student
+
 class StudentOut(StudentCreate):
     id: int
-
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
-# Schema for creating a class
+# ---------- Classes ----------
 class ClassCreate(BaseModel):
     class_name: str
     description: Optional[str] = None
@@ -26,24 +26,19 @@ class ClassCreate(BaseModel):
     end_date: date
     number_of_hours: int
 
-# Schema for returning a class
+
 class ClassOut(ClassCreate):
     id: int
+    model_config = ConfigDict(from_attributes=True)
 
-    class Config:
-        orm_mode = True
 
-# Schema for registration
+# ---------- Registration ----------
 class StudentClassCreate(BaseModel):
     student_id: int
     class_name: str
 
-class StudentClassOut(BaseModel): 
+
+class StudentClassOut(BaseModel):
     id: int
     student_id: int
     class_name: str
-
-    class Config:
-        orm_mode = True
-
-

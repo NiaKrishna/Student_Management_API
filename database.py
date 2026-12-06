@@ -1,15 +1,15 @@
+import os
+
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import declarative_base, sessionmaker
 
-# Create the database engine
-DATABASE_URL = "sqlite:///./students.db"
+# Defaults to a local SQLite file. Set the DATABASE_URL environment variable
+# (e.g. in Azure App Service > Environment variables) to use another database.
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./students.db")
 
-engine = create_engine(
-    DATABASE_URL, connect_args={"check_same_thread": False}
-)
+connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+engine = create_engine(DATABASE_URL, connect_args=connect_args)
 
-# Create a session
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 # Base class for models
