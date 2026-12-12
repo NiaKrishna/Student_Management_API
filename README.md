@@ -41,7 +41,7 @@ Open http://127.0.0.1:8000/docs to try the API.
 
 Deployed on Azure App Service. The GitHub Actions workflow deploys it every time I push to main.
 
-Live link: https://REPLACE-WITH-YOUR-AZURE-LINK/docs
+Live link: https://studentapi-nia-azdce4fgbsarhffm.centralindia-01.azurewebsites.net/docs
 
 ## Postman screenshots
 
